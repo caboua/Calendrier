@@ -1,0 +1,51 @@
+name: Sauvegarde quotidienne
+
+# Chaque matin (~6 h heure de Guadeloupe = 10 h UTC), copie data/*.json dans
+# la branche « sauvegardes », dossier AAAA-MM-JJ/. On garde 90 jours ;
+# les plus anciens restent récupérables dans l'historique git de la branche.
+on:
+  schedule:
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Checkout (ou création) de la branche sauvegardes
+        run: |
+          git clone --quiet "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" backup
+          cd backup
+          if git ls-remote --exit-code --heads origin sauvegardes >/dev/null; then
+            git checkout --quiet sauvegardes
+          else
+            git checkout --quiet --orphan sauvegardes
+            git rm -rf --quiet . || true
+            printf "Sauvegardes quotidiennes du calendrier (un dossier par jour).\n" > README.md
+          fi
+
+      - name: Copier les données du jour
+        run: |
+          jour=$(TZ=America/Guadeloupe date +%F)
+          mkdir -p "backup/$jour"
+          cp site/data/*.json "backup/$jour/"
+          # Ne garder que les 90 derniers jours dans l'arborescence
+          ls -d backup/20??-??-?? 2>/dev/null | sort | head -n -90 | xargs -r rm -rf
+
+      - name: Enregistrer la sauvegarde
+        run: |
+          cd backup
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit --quiet -m "Sauvegarde $(TZ=America/Guadeloupe date +%F)" || echo "Rien de nouveau"
+          git push --quiet origin sauvegardes
