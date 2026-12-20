@@ -679,7 +679,7 @@ function versEvenements(items) {
 
     if (r.type === "note") {
       const c = couleurNote(r.categorie);
-      return {
+      const note = {
         title: "📝 " + r.nom,
         start: r.start,
         end: r.end,
@@ -690,6 +690,10 @@ function versEvenements(items) {
         classNames: passe ? ["fc-passe"] : [],
         extendedProps: r
       };
+      /* Séjours hors plateformes (location directe, Home exchange) : demi-jour de départ aussi. */
+      const sejour = r.categorie === "manuel" || /exchange|échange/i.test(r.nom);
+      if (!sejour) return note;
+      return [note, demiJourDepart(r, c.bg, passe)];
     }
 
     const sc = sourceClass(r.source, r.type);
@@ -710,20 +714,22 @@ function versEvenements(items) {
       extendedProps: r
     };
 
-    /* Jour de départ : bloc à moitié coloré (matin occupé, après-midi libre). */
-    const depart = {
-      title: "",
-      start: r.end,
-      end: addDaysISO(r.end, 1),
-      allDay: true,
-      color: "transparent",
-      display: "block",
-      classNames: ["fc-depart", ...(passe ? ["fc-passe"] : [])],
-      extendedProps: { ...r, couleurDepart: couleur, ordreDepart: 0 }
-    };
-
-    return [sejour, depart];
+    return [sejour, demiJourDepart(r, couleur, passe)];
   });
+}
+
+/* Jour de départ : bloc à moitié coloré (matin occupé, après-midi libre). */
+function demiJourDepart(r, couleur, passe) {
+  return {
+    title: "",
+    start: r.end,
+    end: addDaysISO(r.end, 1),
+    allDay: true,
+    color: "transparent",
+    display: "block",
+    classNames: ["fc-depart", ...(passe ? ["fc-passe"] : [])],
+    extendedProps: { ...r, couleurDepart: couleur, ordreDepart: 0 }
+  };
 }
 
 /* ── Rafraîchissement automatique (30 s) ──────────────── */
