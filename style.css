@@ -686,6 +686,11 @@ main { flex: 1; }
 }
 .fc .fc-list-event.fc-depart { display: none; }
 
+/* Jour d'arrivée (fin d'après-midi) : la barre démarre au milieu de la case */
+.fc .fc-daygrid-event-harness:has(> .fc-sejour.fc-event-start) {
+  left: 50% !important;
+}
+
 .fc .fc-acompleter {
   background-image: repeating-linear-gradient(
     45deg, rgba(255,255,255,.30) 0 6px, transparent 6px 12px);

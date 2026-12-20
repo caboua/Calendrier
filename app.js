@@ -693,6 +693,7 @@ function versEvenements(items) {
       /* Séjours hors plateformes (location directe, Home exchange) : demi-jour de départ aussi. */
       const sejour = r.categorie === "manuel" || /exchange|échange/i.test(r.nom);
       if (!sejour) return note;
+      note.classNames = [...note.classNames, "fc-sejour"];
       return [note, demiJourDepart(r, c.bg, passe)];
     }
 
@@ -708,6 +709,7 @@ function versEvenements(items) {
       color: couleur,
       display: "block",
       classNames: [
+        "fc-sejour",
         ...(r.aCompleter ? ["fc-acompleter"] : []),
         ...(passe ? ["fc-passe"] : [])
       ],
