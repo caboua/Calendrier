@@ -1039,6 +1039,14 @@ async function chargerCalendrier() {
     eventDidMount(info) {
       const c = info.event.extendedProps.couleurDepart;
       if (c) info.el.style.setProperty("--depart", c);
+
+      /* Arrivée en fin d'après-midi : la barre démarre au milieu de la case
+         (classe posée en JS, :has() n'existe pas sur les anciens téléphones). */
+      const harness = info.el.parentElement;
+      if (harness && harness.classList.contains("fc-daygrid-event-harness")) {
+        harness.classList.toggle("fc-harness-arrivee",
+          info.isStart && info.event.classNames.includes("fc-sejour"));
+      }
     },
 
     eventClick(info) {
