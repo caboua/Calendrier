@@ -77,7 +77,17 @@
     "location": "",
     "uid": "7f662ec65913-1e9474cba006244f3d9972afa3fd7d18@airbnb.com",
     "start": "2027-01-09",
-    "end": "2027-01-11"
+    "end": "2027-01-12"
+  },
+  {
+    "source": "Airbnb",
+    "title": "Reserved",
+    "summary": "Reserved",
+    "description": "Reservation URL: https://www.airbnb.com/hosting/reservations/details/HMQ5SXMZMY\nPhone Number (Last 4 Digits): 5546",
+    "location": "",
+    "uid": "1418fb94e984-31fe6911376c46b2a8a0ab7ab01a4114@airbnb.com",
+    "start": "2027-01-12",
+    "end": "2027-01-17"
   },
   {
     "source": "Airbnb",
