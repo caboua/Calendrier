@@ -527,6 +527,16 @@ main { flex: 1; }
   transition: transform .12s, box-shadow .12s;
 }
 
+/* Séjour qui continue (début de mois ou de semaine) : bords droits côté suite */
+.fc .fc-daygrid-event:not(.fc-event-start) {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+.fc .fc-daygrid-event:not(.fc-event-end) {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
 .fc .fc-daygrid-event:hover {
   transform: translateY(-1px);
   box-shadow: 0 3px 9px rgba(0, 0, 0, .24);
