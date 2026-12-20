@@ -669,12 +669,20 @@ main { flex: 1; }
 
 /* Jour de départ : moitié gauche de la couleur du séjour */
 .fc .fc-daygrid-event.fc-depart {
-  background: linear-gradient(to right, var(--depart) 50%, transparent 50%) !important;
+  position: relative;
+  background: transparent !important;
   border-color: transparent !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   margin-left: 0 !important;
   min-height: 1.5em;
+}
+.fc .fc-daygrid-event.fc-depart::before {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: var(--depart);
+  border-radius: 0 8px 8px 0;
 }
 .fc .fc-list-event.fc-depart { display: none; }
 
