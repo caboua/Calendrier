@@ -674,7 +674,7 @@ function appliquerDonnees(d) {
 }
 
 function versEvenements(items) {
-  return items.map(r => {
+  return items.flatMap(r => {
     const passe = estPasse(r);
 
     if (r.type === "note") {
@@ -694,13 +694,14 @@ function versEvenements(items) {
 
     const sc = sourceClass(r.source, r.type);
     const colors = { airbnb: "#ff385c", booking: "#006ce4", manuel: "#7c3aed" };
+    const couleur = colors[sc] || "#ff385c";
 
-    return {
+    const sejour = {
       title: r.aCompleter ? `${r.source} — informations en attente` : r.nom,
       start: r.start,
       end: r.end,
       allDay: true,
-      color: colors[sc] || "#ff385c",
+      color: couleur,
       display: "block",
       classNames: [
         ...(r.aCompleter ? ["fc-acompleter"] : []),
@@ -708,6 +709,20 @@ function versEvenements(items) {
       ],
       extendedProps: r
     };
+
+    /* Jour de départ : bloc à moitié coloré (matin occupé, après-midi libre). */
+    const depart = {
+      title: "",
+      start: r.end,
+      end: addDaysISO(r.end, 1),
+      allDay: true,
+      color: "transparent",
+      display: "block",
+      classNames: ["fc-depart", ...(passe ? ["fc-passe"] : [])],
+      extendedProps: { ...r, couleurDepart: couleur, ordreDepart: 0 }
+    };
+
+    return [sejour, depart];
   });
 }
 
@@ -1008,6 +1023,14 @@ async function chargerCalendrier() {
     datesSet(info) {
       afficherListeMois(toutesGlobal, info.view.currentStart, ouvrirModal);
       updateStats(reservationsStats, info.view.currentStart);
+    },
+
+    /* Le demi-jour de départ passe en premier dans la case, aligné sur le séjour. */
+    eventOrder: ["start", "ordreDepart", "-duration", "allDay", "title"],
+
+    eventDidMount(info) {
+      const c = info.event.extendedProps.couleurDepart;
+      if (c) info.el.style.setProperty("--depart", c);
     },
 
     eventClick(info) {
