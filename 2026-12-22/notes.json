@@ -1,0 +1,98 @@
+[
+  {
+    "id": "note_1781819552670",
+    "title": "D?part Marie-Galante",
+    "start": "2026-07-12",
+    "end": "2026-07-13",
+    "categorie": "perso",
+    "description": ""
+  },
+  {
+    "id": "note_1781819710339",
+    "title": "S?jour M?tropole Les filles",
+    "start": "2026-07-16",
+    "end": "2026-08-20",
+    "categorie": "perso",
+    "description": ""
+  },
+  {
+    "id": "note_1781819810442",
+    "title": "Anniversaire Th?a",
+    "start": "2026-07-03",
+    "end": "2026-07-04",
+    "categorie": "anniversaire",
+    "description": "Soir?e pyjama"
+  },
+  {
+    "id": "note_1781819890366",
+    "title": "Anniversaire Camille",
+    "start": "2026-07-25",
+    "end": "2026-07-26",
+    "categorie": "anniversaire",
+    "description": "Plage Caraibes"
+  },
+  {
+    "id": "note_1781819962001",
+    "title": "Anniversaire Olivier Chamand",
+    "start": "2026-06-29",
+    "end": "2026-06-30",
+    "categorie": "anniversaire",
+    "description": ""
+  },
+  {
+    "id": "note_1781830006519",
+    "title": "Marie galante",
+    "start": "2026-07-13",
+    "end": "2026-07-15",
+    "categorie": "perso",
+    "description": ""
+  },
+  {
+    "id": "note_1783259186054",
+    "title": "Location ami Nico et chris",
+    "start": "2026-07-07",
+    "end": "2026-07-10",
+    "categorie": "manuel",
+    "description": "410?"
+  },
+  {
+    "id": "note_1783379718572",
+    "title": "Relax boat",
+    "start": "2026-07-22",
+    "end": "2026-07-23",
+    "categorie": "perso",
+    "description": ""
+  },
+  {
+    "id": "note_1784549666890",
+    "title": "Location direct Mme Martin",
+    "start": "2027-01-18",
+    "end": "2027-01-22",
+    "categorie": "manuel",
+    "description": "+33 6 18 34 35 66\nTotal 710€\nAcompte reçu le 18 juillet:213€\nReste à payer à l arrivée :497€\n[montant: 710 €]"
+  },
+  {
+    "id": "note_1786378387177",
+    "title": "5 personnes 3 nuits du 13 au 16 aout",
+    "start": "2026-08-13",
+    "end": "2026-08-16",
+    "categorie": "manuel",
+    "description": "Mme ROSON Mireille \nMontant: 540€\nAcomptes 120€ \nReste à payer 378€\n[montant: 540 €]"
+  },
+  {
+    "id": "note_1793817564026",
+    "title": "Home exchange",
+    "start": "2027-01-25",
+    "end": "2027-01-28",
+    "categorie": "perso",
+    "description": "Isabelle et Cheng : 2 personnes pour 2 nuits à Malendure"
+  },
+  {
+    "id": "pensebete",
+    "title": "pensebete",
+    "start": "",
+    "end": "",
+    "categorie": "",
+    "description": "Table chevet verte\nPeinture plafond\nLister les factures Caboua\nAccès voiture\nDalle béton citerne"
+  }
+]
